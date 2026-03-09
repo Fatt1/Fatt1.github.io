@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hà Tấn Phát — Portfolio</title>
+  <style>
+    /* ── Reset & Base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --accent:   #4f7ef8;
+      --accent2:  #e8eeff;
+      --text:     #1a1a2e;
+      --muted:    #6b7280;
+      --border:   #e5e7eb;
+      --sidebar-w: 260px;
+      --radius:   10px;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: #f8f9fc;
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ── Sidebar ── */
+    .sidebar {
+      position: fixed;
+      top: 0; left: 0;
+      width: var(--sidebar-w);
+      height: 100vh;
+      background: #fff;
+      border-right: 1px solid var(--border);
+      padding: 40px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      overflow-y: auto;
+    }
+
+    .sidebar .avatar {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: linear-gradient(135deg, #4f7ef8 0%, #a78bfa 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.6rem;
+      color: #fff;
+      font-weight: 700;
+      flex-shrink: 0;
+      border: 3px solid var(--border);
+    }
+
+    .sidebar h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      text-align: center;
+      margin-top: 4px;
+    }
+
+    .sidebar .tagline {
+      font-size: 0.88rem;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.6;
+      font-style: italic;
+    }
+
+    .divider {
+      width: 100%;
+      height: 1px;
+      background: var(--border);
+      margin: 8px 0;
+    }
+
+    .sidebar-links {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .sidebar-links a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: var(--radius);
+      transition: background 0.15s;
+    }
+    .sidebar-links a:hover {
+      background: var(--accent2);
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .sidebar-links .icon {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      fill: currentColor;
+    }
+
+    /* ── Main ── */
+    .main {
+      margin-left: var(--sidebar-w);
+      flex: 1;
+      padding: 48px 52px;
+      max-width: 960px;
+    }
+
+    .breadcrumb {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+    .breadcrumb a { color: var(--accent); }
+
+    .page-title {
+      font-size: 2.4rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+    .page-subtitle {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 36px;
+      font-style: italic;
+    }
+
+    /* ── Section ── */
+    .section { margin-bottom: 52px; }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 24px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--border);
+    }
+    .section-heading .emoji { font-size: 1.4rem; }
+
+    /* ── Project Card ── */
+    .project-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      margin-bottom: 20px;
+      transition: box-shadow 0.2s, border-color 0.2s;
+    }
+    .project-card:hover {
+      box-shadow: 0 4px 18px rgba(79, 126, 248, 0.1);
+      border-color: #c7d7fd;
+    }
+
+    .project-card h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .project-card .desc {
+      font-size: 0.93rem;
+      color: #374151;
+      line-height: 1.65;
+      margin-bottom: 14px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+    .tag {
+      font-size: 0.76rem;
+      font-weight: 600;
+      background: var(--accent2);
+      color: var(--accent);
+      padding: 3px 10px;
+      border-radius: 20px;
+      letter-spacing: 0.02em;
+    }
+    .tag.green  { background: #ecfdf5; color: #059669; }
+    .tag.purple { background: #f5f3ff; color: #7c3aed; }
+    .tag.orange { background: #fff7ed; color: #d97706; }
+
+    .btn-github {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: #1a1a2e;
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 7px 16px;
+      border-radius: 6px;
+      transition: background 0.15s;
+    }
+    .btn-github:hover { background: #2d2d4e; text-decoration: none; color: #fff; }
+    .btn-github svg { fill: #fff; }
+
+    /* ── Responsive ── */
+    @media (max-width: 768px) {
+      body { flex-direction: column; }
+      .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 24px 20px;
+      }
+      .main { margin-left: 0; padding: 28px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══════════════ SIDEBAR ══════════════ -->
+  <aside class="sidebar">
+    <!-- Avatar: replace src with your photo if you have one -->
+    <div class="avatar">HP</div>
+
+    <h1>Hà Tấn Phát</h1>
+
+    <p class="tagline">
+      Người lập trình,<br>
+      người giải quyết vấn đề,<br>
+      người học không ngừng nghỉ.
+    </p>
+
+    <div class="divider"></div>
+
+    <nav class="sidebar-links">
+      <!-- Email -->
+      <a href="mailto:your.email@example.com">
+        <svg class="icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9
+            2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/>
+        </svg>
+        Email
+      </a>
+
+      <!-- GitHub -->
+      <a href="https://github.com/Fatt1" target="_blank" rel="noopener">
+        <svg class="icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303
+            3.438 9.8 8.205 11.385.6.113.82-.258.82-.577
+            0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61
+            C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729
+            1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305
+            3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93
+            0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176
+            0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405
+            1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23
+            3.285-1.23.645 1.653.24 2.873.12 3.176.765.84
+            1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475
+            5.92.42.36.81 1.096.81 2.22 0 1.606-.015
+            2.896-.015 3.286 0 .315.21.69.825.57C20.565
+            22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+        </svg>
+        GitHub
+      </a>
+
+      <!-- CV / Resume -->
+      <a href="cv.pdf" target="_blank" rel="noopener">
+        <svg class="icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1
+            0 2-.9 2-2V8l-6-6zm-1 7V3.5L18.5 9H13zM8 13h8v1H8v-1zm0
+            3h8v1H8v-1zm0-6h5v1H8v-1z"/>
+        </svg>
+        CV / Resume
+      </a>
+    </nav>
+  </aside>
+
+  <!-- ══════════════ MAIN CONTENT ══════════════ -->
+  <main class="main">
+    <div class="breadcrumb"><a href="#">Trang chủ</a> / <strong>Danh mục dự án</strong></div>
+
+    <h2 class="page-title">Danh mục dự án</h2>
+    <p class="page-subtitle">Cập nhật: 03/2026</p>
+
+    <!-- ── Software Engineering Projects ── -->
+    <section class="section">
+      <h3 class="section-heading">
+        <span class="emoji">🛠️</span> Kỹ thuật phần mềm
+      </h3>
+
+      <!-- Project 1: ShopAppStoreWeb -->
+      <div class="project-card">
+        <h3>ShopAppStoreWeb — Cửa hàng ứng dụng trực tuyến</h3>
+        <p class="desc">
+          Ứng dụng web thương mại điện tử full-stack để bán ứng dụng và sản phẩm kỹ thuật số trực tuyến.
+          Được xây dựng với sự phân tách rõ ràng giữa frontend và backend, tuân theo
+          <strong>Clean Architecture</strong> và mẫu <strong>CQRS</strong> để giữ cho
+          logic nghiệp vụ dễ bảo trì và có khả năng mở rộng. Hệ thống hỗ trợ danh sách sản phẩm,
+          đặt hàng và quản lý người dùng.
+        </p>
+        <div class="tags">
+          <span class="tag">Clean Architecture</span>
+          <span class="tag">CQRS</span>
+          <span class="tag green">Full-Stack</span>
+          <span class="tag purple">E-Commerce</span>
+          <span class="tag orange">Web App</span>
+        </div>
+        <a class="btn-github" href="https://github.com/Fatt1/ShopAppStoreWeb" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303
+              3.438 9.8 8.205 11.385.6.113.82-.258.82-.577
+              0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61
+              C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729
+              1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305
+              3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93
+              0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176
+              0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405
+              1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23
+              3.285-1.23.645 1.653.24 2.873.12 3.176.765.84
+              1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475
+              5.92.42.36.81 1.096.81 2.22 0 1.606-.015
+              2.896-.015 3.286 0 .315.21.69.825.57C20.565
+              22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+          </svg>
+          Xem trên GitHub
+        </a>
+      </div>
+
+      <!-- Project 2: Bus Tracking System -->
+      <div class="project-card">
+        <h3>Bus Tracking System — Theo dõi xe buýt thời gian thực cho phụ huynh</h3>
+        <p class="desc">
+          Hệ thống backend theo dõi xe buýt thời gian thực cho phép phụ huynh giám sát vị trí
+          trực tiếp của xe buýt đưa đón học sinh ngay trên thiết bị của họ. Được xây dựng bằng <strong>C#</strong>
+          trên nền tảng <strong>Clean Architecture</strong> kết hợp <strong>CQRS</strong>,
+          đảm bảo tách biệt rõ ràng giữa các thao tác đọc và ghi, dễ kiểm thử và có
+          codebase mạnh mẽ, dễ bảo trì.
+        </p>
+        <div class="tags">
+          <span class="tag">C#</span>
+          <span class="tag">Clean Architecture</span>
+          <span class="tag">CQRS</span>
+          <span class="tag green">Real-time</span>
+          <span class="tag purple">Backend</span>
+          <span class="tag orange">GPS Tracking</span>
+        </div>
+        <a class="btn-github" href="https://github.com/Fatt1/Bus-Tracking-System" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303
+              3.438 9.8 8.205 11.385.6.113.82-.258.82-.577
+              0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61
+              C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729
+              1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305
+              3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93
+              0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176
+              0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405
+              1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23
+              3.285-1.23.645 1.653.24 2.873.12 3.176.765.84
+              1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475
+              5.92.42.36.81 1.096.81 2.22 0 1.606-.015
+              2.896-.015 3.286 0 .315.21.69.825.57C20.565
+              22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+          </svg>
+          Xem trên GitHub
+        </a>
+      </div>
+
+    </section>
+  </main>
+
+</body>
+</html>
